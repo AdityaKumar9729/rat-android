@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0F1115">
+    <LinearLayout
+        android:orientation="vertical"
+        android:padding="16dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <TextView android:text="RAT Control Panel"
+            android:textColor="#E6EAF2" android:textSize="22sp"
+            android:textStyle="bold" android:layout_marginBottom="8dp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+
+        <TextView android:id="@+id/tvStatus" android:text="Disconnected"
+            android:textColor="#FF6B6B" android:textSize="14sp"
+            android:layout_marginBottom="16dp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+
+        <EditText android:id="@+id/etServer"
+            android:hint="C2 Server URL (http://ip:5000)"
+            android:textColor="#E6EAF2" android:textColorHint="#5A6478"
+            android:inputType="textUri" android:layout_marginBottom="8dp"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <EditText android:id="@+id/etClientId"
+            android:hint="Client ID (leave empty to auto)"
+            android:textColor="#E6EAF2" android:textColorHint="#5A6478"
+            android:inputType="text" android:layout_marginBottom="12dp"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <Button android:id="@+id/btnConnect" android:text="Start Service"
+            android:layout_marginBottom="12dp"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <Button android:id="@+id/btnPermissions" android:text="Grant All Permissions"
+            android:layout_marginBottom="12dp"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <Button android:id="@+id/btnKeylog" android:text="Enable Keylogger"
+            android:layout_marginBottom="12dp"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <Button android:id="@+id/btnBattery" android:text="Disable Battery Optimization"
+            android:layout_marginBottom="12dp"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+    </LinearLayout>
+</ScrollView>

